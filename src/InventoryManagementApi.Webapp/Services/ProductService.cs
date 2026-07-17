@@ -69,8 +69,7 @@ namespace InventoryManagementApi.Services
         }
 
         // ==================== FIXED UPDATE ====================
-        public async Task UpdateProductAsync(int id, string? name, string? sku,
-                                           decimal? price, int? stockQuantity, int? categoryId)
+        public async Task UpdateProductAsync(int id, string? name, string? sku, decimal? price, int? stockQuantity, int? categoryId)
         {
             if (id <= 0)
                 throw new ArgumentException("You need to enter a valid ID!");
@@ -79,7 +78,6 @@ namespace InventoryManagementApi.Services
             if (existingProduct == null)
                 throw new KeyNotFoundException($"Product with ID {id} not found!");
 
-            // Only update fields that were provided
             if (!string.IsNullOrWhiteSpace(name))
                 existingProduct.Name = name;
 

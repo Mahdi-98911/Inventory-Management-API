@@ -48,23 +48,22 @@ namespace InventoryManagementApi.Services
             return category;
         }
 
-        public async Task UpdateCategoryAsync(Category category)
+        public async Task UpdateCategoryAsync(int id, Category updatedCategory)
         {
-            if (category == null)
-                throw new ArgumentNullException(nameof(category));
-
-            if (category.Id <= 0)
+            if (id <= 0)
                 throw new ArgumentException("Invalid category ID");
 
-            if (string.IsNullOrWhiteSpace(category.Name))
+            if (string.IsNullOrWhiteSpace(updatedCategory.Name))
                 throw new ArgumentException("Category name cannot be empty!");
 
-            var existing = await _repository.GetCategoryByIdAsync(category.Id);
+            var existing = await _repository.GetCategoryByIdAsync(id);
             if (existing == null)
-                throw new KeyNotFoundException($"Category with ID {category.Id} not found");
+                throw new KeyNotFoundException($"Category with ID {id} not found");
 
-            await _repository.UpdateCategoryAsync(category);
-            _logger.LogInformation("Category {Id} updated successfully", category.Id);
+            existing.Name = updatedCategory.Name;
+            existing.Description = updatedCategory.Description;
+
+            await _repository.UpdateCategoryAsync(existing);
         }
 
         public async Task DeleteCategoryAsync(int id)

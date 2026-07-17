@@ -1,6 +1,8 @@
-﻿namespace InventoryManagementApi.Endpoints
+﻿using Microsoft.AspNetCore.Builder;
+
+namespace InventoryManagementApi.Endpoints
 {
-    public class ProductEndPoints
+    public static class ProductEndPoints
     {
     }
 }

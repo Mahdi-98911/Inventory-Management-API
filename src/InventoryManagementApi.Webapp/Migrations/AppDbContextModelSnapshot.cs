@@ -80,9 +80,9 @@ namespace InventoryManagementApi.Migrations
             modelBuilder.Entity("InventoryManagementApi.Models.Product", b =>
                 {
                     b.HasOne("InventoryManagementApi.Models.Category", "Category")
-                        .WithMany("products")
+                        .WithMany("Products")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Category");
@@ -90,7 +90,7 @@ namespace InventoryManagementApi.Migrations
 
             modelBuilder.Entity("InventoryManagementApi.Models.Category", b =>
                 {
-                    b.Navigation("products");
+                    b.Navigation("Products");
                 });
 #pragma warning restore 612, 618
         }
